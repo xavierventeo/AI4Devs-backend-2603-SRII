@@ -152,6 +152,78 @@ paths:
           description: Bad request (invalid input data)
         '500':
           description: Internal server error
+  /positions/{id}/candidates:
+    get:
+      summary: List candidates in process for a position
+      description: Returns all candidates with an application for the given position, including their current interview step and average interview score.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Numeric ID of the position
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: List of candidates in process for the position
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    fullName:
+                      type: string
+                      description: Candidate full name (firstName + lastName)
+                    currentInterviewStep:
+                      type: string
+                      description: Name of the current interview step in the selection process
+                    averageScore:
+                      type: number
+                      nullable: true
+                      description: Average score of non-null interview scores, rounded to 1 decimal; null if no scored interviews
+              example:
+                - fullName: John Doe
+                  currentInterviewStep: Technical Interview
+                  averageScore: 4.5
+                - fullName: Jane Smith
+                  currentInterviewStep: Initial Screening
+                  averageScore: null
+        '400':
+          description: Invalid position ID format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                example:
+                  error: Invalid ID format
+        '404':
+          description: Position not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                example:
+                  error: Position not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                example:
+                  error: Internal Server Error
   /upload:
     post:
       summary: Upload a file

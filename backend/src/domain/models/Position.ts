@@ -83,5 +83,33 @@ export class Position {
         if (!data) return null;
         return new Position(data);
     }
+
+    static async findWithApplicationsAndCandidates(id: number) {
+        return prisma.position.findUnique({
+            where: { id },
+            include: {
+                applications: {
+                    include: {
+                        candidate: {
+                            select: {
+                                firstName: true,
+                                lastName: true,
+                            },
+                        },
+                        interviewStep: {
+                            select: {
+                                name: true,
+                            },
+                        },
+                        interviews: {
+                            select: {
+                                score: true,
+                            },
+                        },
+                    },
+                },
+            },
+        });
+    }
 }
 

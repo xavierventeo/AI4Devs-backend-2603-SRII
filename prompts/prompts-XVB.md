@@ -37,3 +37,79 @@ Genera en resultado del análisis en los archivos:
 backend/documentation/proyecto.md
 backend/documentation/base-de-datos.md
 backend/documentation/buenas-practicas.md
+
+## Prompt 1 - Generar la base de datos a partir de Prisma
+Eres un desarrollador backend experto en Prisma y PostgreSQL.
+
+Genera la base de datos del proyecto usando la configuración existente.
+
+Revisa:
+
+- @backend/prisma
+- @docker-compose.yml
+- package.json
+- @.env
+
+Levanta la base de datos, aplica las migraciones de Prisma, genera el cliente y ejecuta el seed si existe.
+
+No modifiques el schema salvo que sea imprescindible. Devuelve los comandos usados y cómo verificar que la base de datos quedó lista.
+
+
+## HU1 - GET /positions/:id/candidates
+
+### Prompt 2 - Definir HU
+
+Eres experto en producto y backend para sistemas ATS.
+
+A esta historia de usuario le falta detalle tecnico y especifico para permitir al developer ser autonomo al implementarla.
+
+Entiende la necesidad y proporciona una historia de usuario mejorada, clara, especifica y concisa, acorde a buenas practicas de producto y backend.
+
+Necesidad:
+
+`GET /positions/:id/candidates`
+
+Este endpoint recogerá todos los candidatos en proceso para una determinada posición, es decir, todas las aplicaciones para un determinado positionID. Debe proporcionar la siguiente información básica:
+
+- Nombre completo del candidato (de la tabla candidate).
+- current_interview_step: en qué fase del proceso está el candidato (de la tabla application).
+- La puntuación media del candidato. Recuerda que cada entrevist (interview) realizada por el candidato tiene un sco
+
+Genera un fichero en markdown con la HU en la carpeta @prompts:
+
+- Historia de usuario mejorada.
+- Descripcion completa de la funcionalidad.
+- Criterios de aceptacion.
+- Contrato HTTP: metodo, URL, path params, response y ejemplo.
+- Lista exhaustiva de tablas y campos implicados.
+- Ficheros o capas a modificar acorde a la arquitectura y buenas practicas documentadas en `backend/documentation`.
+- Errores esperados y codigos HTTP.
+- Requisitos no funcionales: seguridad, rendimiento, validacion y exposicion minima de datos.
+- Documentacion que debe actualizarse.
+- Tests backend recomendados para validar la HU.
+- Definition of Done.
+
+No implementes codigo.
+
+### Prompt 3 - Implementar backend
+
+Implementa la tarea de backend para `GET /positions/:id/candidates` definida en la HU `@prompts/hu-get-position-candidates.md`.
+
+Y apoyandote en:
+- Las convenciones, patrones y reglas de desarrollo de `@backend/documentation/buenas-practicas.md` (capas, nomenclatura, manejo de errores, validaciones y guía para nuevos recursos).
+- La arquitectura y flujo interno descritos en `@backend/documentation/proyecto.md`.
+- El modelo de datos y relaciones en `@backend/documentation/base-de-datos.md`.
+- El formato de código existente en `@backend` identificado en el Prompt 0.
+
+Implementa lo necesario para entregar la HU completa:
+
+- Endpoint `GET /positions/:id/candidates`.
+- Flujo coherente con el repo: ruta, controlador, servicio y Prisma.
+- Calculo de `averageScore`.
+- Validaciones y errores definidos en la HU.
+- Documentacion en `backend/api-spec.yaml`.
+- Tests backend indicados en la Definition of Done.
+
+Respeta el alcance: no implementes otras operaciones, no cambies `schema.prisma`, no expongas datos personales no solicitados y no hagas refactors ajenos.
+
+Resume archivos modificados y decisiones relevantes y actualiza la documentación del proyecto.
