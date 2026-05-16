@@ -29,15 +29,29 @@ src/
 │       └── ...
 ├── application/
 │   ├── services/
-│   │   ├── candidateService.ts       → Un servicio por dominio funcional
+│   │   ├── candidateService.ts       → Candidatos y actualización de etapa
+│   │   ├── positionService.ts        → Listado de candidatos por posición
 │   │   └── fileUploadService.ts
 │   └── validator.ts                  → Validaciones centralizadas
 ├── presentation/
 │   └── controllers/
-│       └── candidateController.ts    → Un controlador por recurso
+│       ├── candidateController.ts    → Candidatos y PUT /:id/stage
+│       └── positionController.ts     → GET /positions/:id/candidates
 ├── routes/
-│   └── candidateRoutes.ts            → Un archivo de rutas por recurso
+│   ├── candidateRoutes.ts
+│   └── positionRoutes.ts
 └── infrastructure/                   → (Reservado para repos/adapters)
+```
+
+### Tests
+
+Los tests viven junto al código que prueban, con sufijo `.test.ts` o `.stage.test.ts` cuando agrupan casos de una HU concreta:
+
+```
+src/application/services/positionService.test.ts
+src/application/services/candidateService.stage.test.ts
+src/presentation/controllers/positionController.test.ts
+```
 ```
 
 ---
@@ -65,6 +79,32 @@ La capa de servicios (`application/services/`) orquesta la lógica de negocio: v
 ### Controller Pattern
 
 Los controladores (`presentation/controllers/`) manejan la transformación request/response HTTP y delegan la lógica al servicio correspondiente.
+
+### Errores de dominio en servicios
+
+Los servicios exponen clases de error tipadas que el controlador mapea a códigos HTTP:
+
+| Error | Servicio | HTTP |
+|-------|----------|------|
+| `PositionNotFoundError` | `positionService` | 404 |
+| `CandidateNotFoundError` | `candidateService` | 404 |
+| `ApplicationNotFoundError` | `candidateService` | 404 |
+| `InterviewStepFlowMismatchError` | `candidateService` | 400 |
+
+Usar `Object.setPrototypeOf` en las clases de error por compatibilidad con `instanceof` en target ES5.
+
+### Extract Method en servicios
+
+Cuando un caso de uso tiene varios pasos de validación u orquestación, extraer funciones privadas con nombres que expresen intención (`ensure*`, `find*`, `map*`). Ejemplo en `updateCandidateStage`:
+
+- `ensureCandidateExists` — comprueba que el candidato existe
+- `findCandidateApplication` — localiza la aplicación o lanza error
+- `ensureInterviewStepBelongsToPositionFlow` — valida coherencia de negocio
+- `mapUpdatedStageResponse` — construye el DTO de respuesta
+
+La función pública exportada queda como orquestador legible; la lógica de negocio y el contrato HTTP no cambian.
+
+En `positionService`, `calculateAverageScore` ya sigue el mismo criterio para el GET de candidatos por posición.
 
 ---
 
@@ -149,6 +189,10 @@ try {
 8. **CORS configurado**: El middleware de CORS está habilitado para el frontend local.
 
 9. **Variables de entorno**: Docker Compose utiliza variables de entorno para la configuración de la base de datos.
+
+10. **Funciones extraídas en servicios**: `positionService` y `candidateService` separan cálculo, validación y mapeo en funciones con responsabilidad única.
+
+11. **Cobertura de tests**: Los endpoints `GET /positions/:id/candidates` y `PUT /candidates/:id/stage` tienen tests unitarios y de controlador.
 
 ---
 

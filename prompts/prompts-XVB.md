@@ -171,3 +171,17 @@ Implementa lo necesario para entregar la HU completa:
 Respeta el alcance: no implementes otras operaciones, no cambies `schema.prisma`, no expongas datos personales no solicitados y no hagas refactors ajenos.
 
 Resume archivos modificados y decisiones relevantes y actualiza la documentación del proyecto.
+
+
+## Prompt 6 - Refactor Extract method
+Identifica oportunidades para hacer un refactor, si corresponde a los endpoints: - GET /positions/:id/candidates - PUT /candidates/:id/stage.
+
+El foco principal debe ser detectar casos donde aplicar: Extract Method o Inline Method
+
+Identificar oportunidades de refactorización, únicamente si aportan claridad, mantenibilidad o reducción de duplicación. 
+
+De las oportunidades que identifiques, propón una única acción como prioritaria para ser implementada.
+
+Analiza, propón una oportunidad y explica en detalle el por qué se debería refactorizar.
+
+Pideme autorización para proceder con la implementación del refactor.

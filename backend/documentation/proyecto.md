@@ -111,6 +111,32 @@ Express Router → getCandidateById (controller)
         → Candidate.findOne(id) (Active Record con includes de relaciones)
 ```
 
+### Flujo de GET /positions/:id/candidates
+
+```
+Express Router (positionRoutes.ts)
+    → getCandidatesByPosition (positionController.ts)
+        → getCandidatesByPositionId (positionService.ts)
+            → Position.findWithApplicationsAndCandidates(id)
+            → calculateAverageScore() por aplicación
+    → Responde array [{ fullName, currentInterviewStep, averageScore }]
+```
+
+### Flujo de PUT /candidates/:id/stage
+
+```
+Express Router (candidateRoutes.ts)
+    → updateCandidateStageHandler (candidateController.ts)
+        → updateCandidateStage (candidateService.ts)
+            → validateUpdateStageData()
+            → ensureCandidateExists()
+            → findCandidateApplication()
+            → ensureInterviewStepBelongsToPositionFlow()
+            → Application.updateCurrentInterviewStep()
+            → mapUpdatedStageResponse()
+    → Responde { applicationId, candidateId, positionId, currentInterviewStepId, currentInterviewStep }
+```
+
 ### Flujo de POST /upload
 
 ```
@@ -152,7 +178,9 @@ El archivo `api-spec.yaml` documenta los endpoints `/candidates` (POST), `/candi
 
 - Preset: `ts-jest`
 - Environment: `node`
-- No hay archivos de test implementados
+- Tests en `src/**/*.test.ts` (unitarios y de controlador)
+- Configuración: `roots: ['<rootDir>/src']`, excluye `dist/`
+- Suites actuales: `positionService`, `positionController`, `candidateService.stage`, `candidateController.stage`, `validator.stage`
 
 ### Scripts NPM
 

@@ -98,37 +98,64 @@ export const findCandidateById = async (id: number): Promise<Candidate | null> =
     }
 };
 
+const ensureCandidateExists = async (candidateId: number): Promise<void> => {
+    const candidate = await Candidate.findOne(candidateId);
+
+    if (!candidate) {
+        throw new CandidateNotFoundError();
+    }
+};
+
+const findCandidateApplication = async (candidateId: number, positionId: number) => {
+    const application = await Application.findByCandidateAndPosition(candidateId, positionId);
+
+    if (!application) {
+        throw new ApplicationNotFoundError();
+    }
+
+    return application;
+};
+
+const ensureInterviewStepBelongsToPositionFlow = async (
+    interviewStepId: number,
+    interviewFlowId: number
+): Promise<void> => {
+    const interviewStep = await InterviewStep.findByIdInFlow(
+        interviewStepId,
+        interviewFlowId
+    );
+
+    if (!interviewStep) {
+        throw new InterviewStepFlowMismatchError();
+    }
+};
+
+const mapUpdatedStageResponse = (
+    updated: { id: number; interviewStep: { id: number; name: string } },
+    candidateId: number,
+    positionId: number
+): UpdateCandidateStageResponse => ({
+    applicationId: updated.id,
+    candidateId,
+    positionId,
+    currentInterviewStepId: updated.interviewStep.id,
+    currentInterviewStep: updated.interviewStep.name,
+});
+
 export const updateCandidateStage = async (
     candidateId: number,
     body: unknown
 ): Promise<UpdateCandidateStageResponse> => {
     const { positionId, interviewStepId } = validateUpdateStageData(body);
 
-    const candidate = await Candidate.findOne(candidateId);
-    if (!candidate) {
-        throw new CandidateNotFoundError();
-    }
-
-    const application = await Application.findByCandidateAndPosition(candidateId, positionId);
-    if (!application) {
-        throw new ApplicationNotFoundError();
-    }
-
-    const interviewStep = await InterviewStep.findByIdInFlow(
+    await ensureCandidateExists(candidateId);
+    const application = await findCandidateApplication(candidateId, positionId);
+    await ensureInterviewStepBelongsToPositionFlow(
         interviewStepId,
         application.position.interviewFlowId
     );
-    if (!interviewStep) {
-        throw new InterviewStepFlowMismatchError();
-    }
 
     const updated = await Application.updateCurrentInterviewStep(application.id, interviewStepId);
 
-    return {
-        applicationId: updated.id,
-        candidateId,
-        positionId,
-        currentInterviewStepId: updated.interviewStep.id,
-        currentInterviewStep: updated.interviewStep.name,
-    };
+    return mapUpdatedStageResponse(updated, candidateId, positionId);
 };
