@@ -44,5 +44,11 @@ export class InterviewStep {
         if (!data) return null;
         return new InterviewStep(data);
     }
+
+    static async findByIdInFlow(stepId: number, interviewFlowId: number) {
+        return prisma.interviewStep.findFirst({
+            where: { id: stepId, interviewFlowId },
+        });
+    }
 }
 

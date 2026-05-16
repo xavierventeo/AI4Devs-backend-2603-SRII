@@ -105,3 +105,29 @@ export const validateCandidateData = (data: any) => {
         validateCV(data.cv);
     }
 };
+
+const validatePositiveInteger = (value: unknown): number => {
+    const num = typeof value === 'number' ? value : parseInt(String(value), 10);
+    if (!Number.isInteger(num) || num <= 0) {
+        throw new Error('Invalid request body');
+    }
+    return num;
+};
+
+export const validateUpdateStageData = (data: unknown): { positionId: number; interviewStepId: number } => {
+    if (data === null || data === undefined || typeof data !== 'object') {
+        throw new Error('positionId and interviewStepId are required');
+    }
+
+    const body = data as Record<string, unknown>;
+
+    if (body.positionId === undefined || body.positionId === null ||
+        body.interviewStepId === undefined || body.interviewStepId === null) {
+        throw new Error('positionId and interviewStepId are required');
+    }
+
+    return {
+        positionId: validatePositiveInteger(body.positionId),
+        interviewStepId: validatePositiveInteger(body.interviewStepId),
+    };
+};

@@ -113,3 +113,61 @@ Implementa lo necesario para entregar la HU completa:
 Respeta el alcance: no implementes otras operaciones, no cambies `schema.prisma`, no expongas datos personales no solicitados y no hagas refactors ajenos.
 
 Resume archivos modificados y decisiones relevantes y actualiza la documentación del proyecto.
+
+
+## HU2 - PUT /candidates/:id/stage
+
+### Prompt 4 - Definir HU
+
+Eres experto en producto y backend para sistemas ATS.
+
+A esta historia de usuario le falta detalle tecnico y especifico para permitir al developer ser autonomo al implementarla.
+
+Entiende la necesidad y proporciona una historia de usuario mejorada, clara, especifica y concisa, acorde a buenas practicas de producto y backend.
+
+Necesidad:
+
+`PUT /candidates/:id/stage`
+
+Este endpoint actualizará la etapa del candidato movido. Permite modificar la fase actual del proceso de entrevista en la que se encuentra un candidato específico.
+
+Genera un fichero en markdown con la HU en la carpeta @prompts:
+
+- Historia de usuario mejorada.
+- Descripcion completa de la funcionalidad.
+- Criterios de aceptacion.
+- Justificacion de por que `positionId` es obligatorio en el body.
+- Contrato HTTP: metodo, URL, path params, request body, response y ejemplos.
+- Lista exhaustiva de tablas y campos implicados.
+- Ficheros o capas a modificar acorde a la arquitectura y buenas practicas documentadas en `backend/documentation`.
+- Errores esperados y codigos HTTP.
+- Requisitos no funcionales: seguridad, rendimiento, validacion, atomicidad y exposicion minima de datos.
+- Documentacion que debe actualizarse.
+- Tests backend recomendados para validar la HU.
+- Definition of Done.
+
+No implementes codigo.
+
+### Prompt 5 - Implementar backend
+
+Implementa la tarea de backend para `PUT /candidates/:id/stage` definida en la HU `@prompts/hu-put-candidate-stage.md`.
+
+Y apoyandote en:
+- Las convenciones, patrones y reglas de desarrollo de `@backend/documentation/buenas-practicas.md` (capas, nomenclatura, manejo de errores, validaciones y guía para nuevos recursos).
+- La arquitectura y flujo interno descritos en `@backend/documentation/proyecto.md`.
+- El modelo de datos y relaciones en `@backend/documentation/base-de-datos.md`.
+- El formato de código existente en `@backend` identificado en el Prompt 0.
+- La implementación previa de `GET /positions/:id/candidates`, que debe seguir funcionando.
+
+Implementa lo necesario para entregar la HU completa:
+
+- Endpoint `PUT /candidates/:id/stage`.
+- Flujo coherente con el repo: ruta, controlador, servicio y Prisma.
+- Validaciones y errores definidos en la HU.
+- Respuesta con la aplicacion actualizada y la nueva etapa actual.
+- Documentacion en `backend/api-spec.yaml`.
+- Tests backend indicados en la Definition of Done.
+
+Respeta el alcance: no implementes otras operaciones, no cambies `schema.prisma`, no expongas datos personales no solicitados y no hagas refactors ajenos.
+
+Resume archivos modificados y decisiones relevantes y actualiza la documentación del proyecto.

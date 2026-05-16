@@ -1,5 +1,9 @@
 import { Router } from 'express';
-import { addCandidate, getCandidateById } from '../presentation/controllers/candidateController';
+import {
+    addCandidate,
+    getCandidateById,
+    updateCandidateStageHandler,
+} from '../presentation/controllers/candidateController';
 
 const router = Router();
 
@@ -16,6 +20,8 @@ router.post('/', async (req, res) => {
     }
   }
 });
+
+router.put('/:id/stage', updateCandidateStageHandler);
 
 router.get('/:id', getCandidateById);
 

@@ -50,4 +50,27 @@ export class Application {
         if (!data) return null;
         return new Application(data);
     }
+
+    static async findByCandidateAndPosition(candidateId: number, positionId: number) {
+        return prisma.application.findFirst({
+            where: { candidateId, positionId },
+            include: {
+                position: {
+                    select: { interviewFlowId: true },
+                },
+            },
+        });
+    }
+
+    static async updateCurrentInterviewStep(applicationId: number, interviewStepId: number) {
+        return prisma.application.update({
+            where: { id: applicationId },
+            data: { currentInterviewStep: interviewStepId },
+            include: {
+                interviewStep: {
+                    select: { id: true, name: true },
+                },
+            },
+        });
+    }
 }

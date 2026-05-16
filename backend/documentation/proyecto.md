@@ -128,12 +128,13 @@ Express → uploadFile (fileUploadService.ts)
 | `GET` | `/` | Health check — devuelve "Hola LTI!" |
 | `POST` | `/candidates` | Crear un nuevo candidato con educación, experiencia y CV |
 | `GET` | `/candidates/:id` | Obtener un candidato por ID con todas sus relaciones |
+| `PUT` | `/candidates/:id/stage` | Actualizar la etapa del proceso de un candidato para una posición |
 | `GET` | `/positions/:id/candidates` | Listar candidatos en proceso para una posición (nombre, fase actual, puntuación media) |
 | `POST` | `/upload` | Subir un archivo (PDF o DOCX, máx. 10MB) |
 
 ### Especificación OpenAPI
 
-El archivo `api-spec.yaml` documenta los endpoints `/candidates` (POST), `/positions/{id}/candidates` (GET) y `/upload` (POST) en formato OpenAPI 3.0. No está integrado con Swagger UI en el servidor a pesar de que las dependencias están instaladas.
+El archivo `api-spec.yaml` documenta los endpoints `/candidates` (POST), `/candidates/{id}/stage` (PUT), `/positions/{id}/candidates` (GET) y `/upload` (POST) en formato OpenAPI 3.0. No está integrado con Swagger UI en el servidor a pesar de que las dependencias están instaladas.
 
 ---
 
