@@ -185,3 +185,5 @@ De las oportunidades que identifiques, propón una única acción como prioritar
 Analiza, propón una oportunidad y explica en detalle el por qué se debería refactorizar.
 
 Pideme autorización para proceder con la implementación del refactor.
+
+### Ejercicio completado
